@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript 学习 | 唐琳陈</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #1a5fb4;
+      --light: #f5f0ea;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: var(--light);
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url("https://fangke.ogmua.cn/fangke/20260331/ac7c70f08378b65798da01b0906b344d.avif");
+      background-size: cover;
+      background-position: center;
+      min-height: 30vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    .section p {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .section ul {
+      padding-left: 20px;
+      color: #333;
+    }
+    .section li {
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 10px 25px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <h1>⚡ JavaScript 学习路线</h1>
+    <p>让网页“动起来”，实现交互功能</p>
+  </div>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>第一步：搞懂 JS 是什么</h2>
+      <p>JS 是网页的「编程语言」，负责逻辑与交互：</p>
+      <ul>
+        <li>点击按钮、弹窗提示、音乐播放</li>
+        <li>修改内容、显示隐藏、数据处理</li>
+        <li>网页所有动态效果都靠 JS</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第二步：学习基础语法</h2>
+      <ul>
+        <li>变量：let / const</li>
+        <li>输出：console.log()</li>
+        <li>函数：function() {}</li>
+        <li>判断：if / else</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第三步：DOM 操作（核心）</h2>
+      <p>用 JS 控制网页元素：</p>
+      <ul>
+        <li>获取元素：document.querySelector</li>
+        <li>修改内容：innerHTML / textContent</li>
+        <li>修改样式：style.xxx</li>
+        <li>添加类名：classList.add / remove</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第四步：事件与交互</h2>
+      <ul>
+        <li>点击事件：onclick / addEventListener</li>
+        <li>鼠标事件：hover / mouseover</li>
+        <li>表单事件：输入、提交、选择</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第五步：实战小项目</h2>
+      <ul>
+        <li>返回顶部按钮</li>
+        <li>音乐播放/暂停</li>
+        <li>点击切换内容</li>
+        <li>弹窗提示、折叠菜单</li>
+      </ul>
+    </div>
+
+    <a href="biancheng.html" class="back-btn">← 返回编程学习</a>
+  </div>
+
+  <a href="#" class="to-top">↑</a>
+
+</body>
+</html>

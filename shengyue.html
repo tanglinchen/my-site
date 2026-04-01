@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声乐学习 | 唐琳陈</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #1a5fb4;
+      --light: #f5f0ea;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: var(--light);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                  url("https://fangke.ogmua.cn/fangke/20260331/c247befc1516f608443736111efb7aae.avif");
+      background-size: cover;
+      background-position: center;
+      min-height: 40vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      line-height: 1.8;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    .card p {
+      color: #555;
+    }
+
+    .back {
+      display: block;
+      margin: 0 auto 30px;
+      padding: 10px 25px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>🎤 声乐学习</h1>
+    <p>美声 | 民族 | 通俗 三种唱法系统练习</p>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card" onclick="window.location.href='meisheng.html'">
+        <h2>美声唱法练习</h2>
+        <p>专注气息支撑、共鸣位置、意大利语发音，追求音色饱满、规范、抒情。</p>
+      </div>
+      <div class="card" onclick="window.location.href='minzu.html'">
+        <h2>民族唱法练习</h2>
+        <p>字正腔圆、韵味十足，融合中国民歌与戏曲特点，声音明亮有感染力。</p>
+      </div>
+      <div class="card" onclick="window.location.href='tongsu.html'">
+        <h2>通俗唱法练习</h2>
+        <p>自然真实、贴近生活，注重情感表达与个人风格，适合流行歌曲演唱。</p>
+      </div>
+    </div>
+
+    <a href="我的主页.html" class="back">← 返回主页</a>
+  </div>
+
+  <div class="footer">© 唐琳陈的个人主页</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 样式学习 | 唐琳陈</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #1a5fb4;
+      --light: #f5f0ea;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: var(--light);
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url("https://fangke.ogmua.cn/fangke/20260331/ac7c70f08378b65798da01b0906b344d.avif");
+      background-size: cover;
+      background-position: center;
+      min-height: 30vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    .section p {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .section ul {
+      padding-left: 20px;
+      color: #333;
+    }
+    .section li {
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 10px 25px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <h1>🎨 CSS 样式学习路线</h1>
+    <p>让网页变好看、变整齐、变高级的核心</p>
+  </div>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>第一步：搞懂 CSS 是什么</h2>
+      <p>CSS 是「层叠样式表」，负责网页的外观与颜值：</p>
+      <ul>
+        <li>颜色、大小、字体、间距</li>
+        <li>布局、位置、背景、圆角</li>
+        <li>动画、hover 效果、过渡</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第二步：学习基础语法</h2>
+      <p>CSS 写法固定，记住格式即可：</p>
+      <ul>
+        <li>选择器 { 属性: 值; }</li>
+        <li>类选择器：.className</li>
+        <li>ID 选择器：#idName</li>
+        <li>标签选择器：div / p / h1</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第三步：最常用样式</h2>
+      <ul>
+        <li>颜色：color / background</li>
+        <li>盒子：width / height / margin / padding</li>
+        <li>外观：border-radius / box-shadow</li>
+        <li>文字：text-align / font-size</li>
+        <li>布局：display / flex / grid</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第四步：学会居中与排版</h2>
+      <ul>
+        <li>水平居中：margin: 0 auto</li>
+        <li>弹性布局：display: flex</li>
+        <li>页面居中、卡片居中、内容对齐</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>第五步：做动画与交互</h2>
+      <ul>
+        <li>hover 悬浮效果</li>
+        <li>transition 平滑过渡</li>
+        <li>transform 位移、缩放</li>
+      </ul>
+    </div>
+
+    <a href="biancheng.html" class="back-btn">← 返回编程学习</a>
+  </div>
+
+  <a href="#" class="to-top">↑</a>
+
+</body>
+</html>

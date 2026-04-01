@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编程学习 | 唐琳陈</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #1a5fb4;
+      --light: #f5f0ea;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: var(--light);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url("https://fangke.ogmua.cn/fangke/20260331/ac7c70f08378b65798da01b0906b344d.avif");
+      background-size: cover;
+      background-position: center;
+      min-height: 40vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      line-height: 1.8;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    .card p {
+      color: #555;
+    }
+
+    .back {
+      display: block;
+      margin: 0 auto 30px;
+      padding: 10px 25px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>💻 编程学习</h1>
+    <p>HTML + CSS + JavaScript 零基础入门</p>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card" onclick="window.location.href='html.html'">
+        <h2>HTML 结构</h2>
+        <p>网页的骨架，负责内容排版、标题、段落、图片展示。</p>
+      </div>
+      <div class="card" onclick="window.location.href='css.html'">
+        <h2>CSS 样式</h2>
+        <p>网页的外观，负责颜色、布局、动画、让页面更好看。</p>
+      </div>
+      <div class="card" onclick="window.location.href='js.html'">
+        <h2>JS 交互</h2>
+        <p>网页的动作，负责点击、播放、弹窗、动态效果。</p>
+      </div>
+    </div>
+
+    <a href="我的主页.html" class="back">← 返回主页</a>
+  </div>
+
+  <div class="footer">© 唐琳陈的个人主页</div>
+</body>
+</html>

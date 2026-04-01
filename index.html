@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="renderer" content="webkit">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页</title>
+  <style>
+    /* 全局初始化 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      list-style: none;
+      text-decoration: none;
+      font-family: "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* 主题颜色 */
+    :root {
+      --primary-color: #1a5fb4;
+      --light-color: #f5f0ea;
+      --text-color: #666;
+      --white: #ffffff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+    }
+
+    /* 导航栏 */
+    .navbar {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      color: var(--text-color);
+      font-size: 0.875rem;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+    }
+
+    /* 首页大图 */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                  url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05");
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* 按钮 */
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--primary-color);
+      color: #fff;
+      border-radius: 0.4rem;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #0f468a;
+    }
+
+    .hero .btn {
+      background: var(--white);
+      color: var(--primary-color);
+      padding: 0.9rem 2.2rem;
+      border-radius: 0.8rem;
+      font-weight: 600;
+    }
+    .hero .btn:hover {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* 通用区块 */
+    .section {
+      padding: 5rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 3rem;
+    }
+
+    /* 关于我 */
+    .about {
+      background: var(--light-color);
+    }
+
+    .about-text {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--text-color);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    /* 作品展示 */
+    .works-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .work-card {
+      width: 300px;
+      background: var(--white);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      min-height: 320px; 
+    }
+
+    .work-card:nth-child(1) {
+      background: #f0f7ff;
+    }
+    .work-card:nth-child(2) {
+      background: #f0fff5;
+    }
+    .work-card:nth-child(3) {
+      background: #fff5fb;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* 👇 这里是图片样式，已经给你加好了 */
+    .work-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .work-info {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-info p {
+      color: var(--text-color);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* 联系我 */
+    .contact {
+      background: var(--light-color);
+      text-align: center;
+    }
+
+    .contact-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      line-height: 2;
+    }
+
+    /* 底部 */
+    .footer {
+      background: var(--primary-color);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* 手机适配 */
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        background: var(--white);
+        width: 100%;
+        height: calc(100vh - 60px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        display: flex;
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+        cursor: pointer;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="navbar">
+    <div class="logo">我的主页</div>
+    <div class="hamburger">☰</div>
+    <ul class="nav-menu">
+      <li><a href="#hero" class="nav-link">首页</a></li>
+      <li><a href="#about" class="nav-link">关于我</a></li>
+      <li><a href="#works" class="nav-link">作品</a></li>
+      <li><a href="#contact" class="nav-link">联系我</a></li>
+    </ul>
+  </nav>
+
+  <!-- 首页大图 -->
+  <section class="hero" id="hero">
+    <img src="https://fangke.ogmua.cn/fangke/20260331/b7e52b4aedd1e366b1969ce5eb04a9bb.png" alt="头像" class="avatar">
+    <h1>唐琳陈</h1>
+    <p>音乐表演专业 | 爱声乐，也在学习HTML与AI编程</p>
+    <a href="#contact" class="btn">联系我</a>
+  </section>
+
+  <!-- 关于我 -->
+  <section class="about section" id="about">
+    <h2 class="section-title">关于我</h2>
+    <div class="about-text">
+      <p>大家好，我是音乐表演专业的学习者，主修声乐，热爱舞台与演唱。</p>
+      <p>平时会在小红书记录音乐日常与练习片段，同时也在自学网页编程，
+         慢慢搭建属于自己的小世界，在音乐与代码中成长。</p>
+    </div>
+  </section>
+
+ <!-- 作品展示（已带真实图片！） -->
+<section class="works section" id="works">
+  <h2 class="section-title">作品展示</h2>
+  <div class="works-grid">
+
+    <!-- 卡片1：声乐学习 → 跳转到新页面 shengyue.html -->
+    <a href="shengyue.html" class="work-card">
+      <img src="https://fangke.ogmua.cn/fangke/20260331/c247befc1516f608443736111efb7aae.avif" alt="声乐">
+      <div class="work-info">
+        <h3>声乐学习</h3>
+        <p>美声、民族唱法练习，发声技巧训练与舞台表现积累。</p>
+        <span class="btn">进入声乐页面</span>
+      </div>
+    </a>
+
+    <!-- 卡片2：编程 → 跳转到新页面 biancheng.html -->
+    <a href="biancheng.html" class="work-card">
+      <img src="https://fangke.ogmua.cn/fangke/20260331/ac7c70f08378b65798da01b0906b344d.avif" alt="编程">
+      <div class="work-info">
+        <h3>HTML & AI编程</h3>
+        <p>从零开始学习网页制作与AI编程，搭建个人主页。</p>
+        <span class="btn">进入编程页面</span>
+      </div>
+    </a>
+
+    <!-- 卡片3：小红书 → 保持原样，直接跳转 -->
+    <div class="work-card">
+      <img src="https://fangke.ogmua.cn/fangke/20260331/47e6d2ccffb1864d22918e9bce5ec268.jpg" alt="小红书">
+      <div class="work-info">
+        <h3>我的小红书</h3>
+        <p>记录声乐练习日常与生活碎片。</p>
+        <a href="https://xhslink.com/m/3UBoCUg0nep" target="_blank" onclick="alert('欢迎来到我的小红书～')" class="btn">去小红书看看</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- 联系我 -->
+  <section class="contact section" id="contact">
+    <h2 class="section-title">联系我</h2>
+    <div class="contact-card">
+      <p>微信：lalaisbeautiful</p>
+      <p>邮箱：1691313157@qq.com</p>
+      <p>小红书：点击上方卡片即可查看</p>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <p>© 唐琳陈的个人主页</p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>
